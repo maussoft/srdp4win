@@ -12,6 +12,10 @@
 #
 #   ./run.sh --fake
 #
+# With --demo it starts with made-up connections and saves nothing:
+#
+#   ./run.sh --demo
+#
 # Wine keeps its own %APPDATA%, so the connections, settings and log are
 # stored in ~/.wine/drive_c/users/$USER/AppData/Roaming/srdp4win.
 set -e

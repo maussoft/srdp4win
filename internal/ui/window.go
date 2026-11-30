@@ -64,6 +64,7 @@ type mainWindow struct {
 	prefs   *config.Preferences
 	version string
 	useFake bool
+	demo    bool // nothing is saved
 
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -88,8 +89,9 @@ type mainWindow struct {
 // Run shows the main window and blocks until it is closed. version is the
 // release version ("dev" for development builds, which skip update checks).
 // With useFake, or when the RDP control is not registered (Wine), sessions
-// use the fake backend.
-func Run(dir string, store *config.Store, prefs *config.Preferences, version string, useFake bool) int {
+// use the fake backend. With demo the connections and settings are never
+// saved: what changes stays in memory until the window closes.
+func Run(dir string, store *config.Store, prefs *config.Preferences, version string, useFake, demo bool) int {
 	if store == nil {
 		store = &config.Store{}
 	}
@@ -99,7 +101,7 @@ func Run(dir string, store *config.Store, prefs *config.Preferences, version str
 	if !mstsc.Available() {
 		useFake = true
 	}
-	me := &mainWindow{dir: dir, store: store, prefs: prefs, version: version, useFake: useFake}
+	me := &mainWindow{dir: dir, store: store, prefs: prefs, version: version, useFake: useFake, demo: demo}
 	me.ctx, me.cancel = context.WithCancel(context.Background())
 	setThemePref(prefs.Theme)
 	loadTheme()
@@ -475,6 +477,9 @@ func (me *mainWindow) Dpi() int {
 func (me *mainWindow) Prefs() *config.Preferences { return me.prefs }
 
 func (me *mainWindow) SavePrefs() {
+	if me.demo {
+		return
+	}
 	if err := me.prefs.Save(me.dir); err != nil {
 		slog.Error("save settings", "err", err)
 	}
@@ -483,10 +488,12 @@ func (me *mainWindow) SavePrefs() {
 func (me *mainWindow) Store() *config.Store { return me.store }
 
 func (me *mainWindow) SaveStore() {
-	if err := me.store.Save(me.dir); err != nil {
-		slog.Error("save connections", "err", err)
-		if !me.closing {
-			ui.MsgError(me.wnd, appName, "Could not save the connections", err.Error())
+	if !me.demo {
+		if err := me.store.Save(me.dir); err != nil {
+			slog.Error("save connections", "err", err)
+			if !me.closing {
+				ui.MsgError(me.wnd, appName, "Could not save the connections", err.Error())
+			}
 		}
 	}
 	me.start.fill()

@@ -272,10 +272,15 @@ func (c Connection) SSHConfig() sshconn.Config {
 	}
 }
 
+// DefaultPreferences are the preferences of a first start.
+func DefaultPreferences() Preferences {
+	return Preferences{Defaults: rdp.DefaultOptions()}
+}
+
 // LoadPreferences reads settings.json in dir. A missing or broken file gives
 // the defaults (Defaults = rdp.DefaultOptions()).
 func LoadPreferences(dir string) Preferences {
-	def := Preferences{Defaults: rdp.DefaultOptions()}
+	def := DefaultPreferences()
 	data, err := os.ReadFile(filepath.Join(dir, prefsFile))
 	if err != nil {
 		return def

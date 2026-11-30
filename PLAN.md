@@ -286,6 +286,9 @@ tunnel, tabs, toolbar, resize logic, full screen and the sliding toolbar,
 settings, theme, updater. Only the live picture, printers, clipboard and
 font smoothing need a real Windows machine.
 
+With `--demo` the app starts with made-up connections and the default
+settings, for screenshots. The saved ones are not read and nothing is saved.
+
 ## Architecture
 
 ```

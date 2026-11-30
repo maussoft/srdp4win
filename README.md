@@ -148,6 +148,17 @@ themes and the updater. The live picture, printers, clipboard and font
 smoothing need a real Windows machine. Wine keeps its own `%APPDATA%`, so
 what you add there stays apart from a real install.
 
+For screenshots, `--demo` starts srdp4win with made-up connections and the
+default settings:
+
+```
+srdp4win.exe --demo
+```
+
+The saved connections and settings are not read and nothing is saved, so it is
+safe to use next to a real install. Only the log is written. It can be combined
+with `--fake`.
+
 ## License
 
 MIT. Icons from
