@@ -17,7 +17,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mevdschee/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/sshconn"
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/knownhosts"
 )

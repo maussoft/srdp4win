@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mevdschee/srdp4win/internal/sshtest"
+	"github.com/maussoft/srdp4win/internal/sshtest"
 )
 
 func TestWithPort(t *testing.T) {

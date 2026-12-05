@@ -8,7 +8,7 @@ package ui
 import (
 	"log/slog"
 
-	"github.com/mevdschee/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/config"
 	"github.com/rodrigocfd/windigo/win"
 )
 

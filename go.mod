@@ -1,4 +1,4 @@
-module github.com/mevdschee/srdp4win
+module github.com/maussoft/srdp4win
 
 go 1.27.3
 

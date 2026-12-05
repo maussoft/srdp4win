@@ -12,8 +12,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/mevdschee/srdp4win/internal/logging"
-	"github.com/mevdschee/srdp4win/internal/update"
+	"github.com/maussoft/srdp4win/internal/logging"
+	"github.com/maussoft/srdp4win/internal/update"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 )

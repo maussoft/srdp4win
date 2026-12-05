@@ -6,7 +6,7 @@ import (
 	"slices"
 	"syscall"
 
-	"github.com/mevdschee/srdp4win/internal/icons"
+	"github.com/maussoft/srdp4win/internal/icons"
 )
 
 var shell32 = syscall.NewLazyDLL("shell32.dll")

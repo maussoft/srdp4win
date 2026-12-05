@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mevdschee/srdp4win/internal/sshconn"
-	"github.com/mevdschee/srdp4win/internal/tunnel"
+	"github.com/maussoft/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/tunnel"
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/term"
 )

@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mevdschee/srdp4win/internal/sshconn"
-	"github.com/mevdschee/srdp4win/internal/sshtest"
+	"github.com/maussoft/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/sshtest"
 	"golang.org/x/crypto/ssh"
 )
 

@@ -15,10 +15,10 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/mevdschee/srdp4win/internal/config"
-	"github.com/mevdschee/srdp4win/internal/rdp"
-	"github.com/mevdschee/srdp4win/internal/sshconn"
-	"github.com/mevdschee/srdp4win/internal/tunnel"
+	"github.com/maussoft/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/rdp"
+	"github.com/maussoft/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/tunnel"
 	"github.com/rodrigocfd/windigo/win"
 )
 

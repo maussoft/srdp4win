@@ -20,9 +20,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mevdschee/srdp4win/internal/config"
-	"github.com/mevdschee/srdp4win/internal/logging"
-	"github.com/mevdschee/srdp4win/internal/ui"
+	"github.com/maussoft/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/logging"
+	"github.com/maussoft/srdp4win/internal/ui"
 	wui "github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
 )

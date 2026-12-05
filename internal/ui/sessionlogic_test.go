@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mevdschee/srdp4win/internal/rdp"
+	"github.com/maussoft/srdp4win/internal/rdp"
 )
 
 func TestBackoffDelay(t *testing.T) {

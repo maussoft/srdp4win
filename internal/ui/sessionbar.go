@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/mevdschee/srdp4win/internal/icons"
+	"github.com/maussoft/srdp4win/internal/icons"
 )
 
 var (

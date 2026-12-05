@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mevdschee/srdp4win/internal/sshconn"
-	"github.com/mevdschee/srdp4win/internal/sshtest"
+	"github.com/maussoft/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/sshtest"
 )
 
 // directDialer connects straight to the target, without SSH.

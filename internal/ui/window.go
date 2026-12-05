@@ -12,9 +12,9 @@ import (
 	"syscall"
 	"unsafe"
 
-	"github.com/mevdschee/srdp4win/internal/config"
-	"github.com/mevdschee/srdp4win/internal/rdp"
-	"github.com/mevdschee/srdp4win/internal/rdp/mstsc"
+	"github.com/maussoft/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/rdp"
+	"github.com/maussoft/srdp4win/internal/rdp/mstsc"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"

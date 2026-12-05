@@ -16,7 +16,7 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/mevdschee/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/config"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"

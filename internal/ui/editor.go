@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/mevdschee/srdp4win/internal/config"
-	"github.com/mevdschee/srdp4win/internal/sshconn"
+	"github.com/maussoft/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/sshconn"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 )

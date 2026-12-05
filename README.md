@@ -58,7 +58,7 @@ tunnel. Spanning several monitors is not supported.
 ## Get started
 
 You need to be on Windows 11. Install `srdp4win-<version>-amd64.msi` from the
-[releases](https://github.com/mevdschee/srdp4win/releases). It installs for
+[releases](https://github.com/maussoft/srdp4win/releases). It installs for
 your user only, in `%LOCALAPPDATA%\Programs\srdp4win`, and does not need admin
 rights. srdp4win itself never asks for them either. The installer is signed by
 Maussoft B.V., see "Code signing" below.

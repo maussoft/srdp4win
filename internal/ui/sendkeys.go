@@ -1,6 +1,6 @@
 package ui
 
-import "github.com/mevdschee/srdp4win/internal/rdp"
+import "github.com/maussoft/srdp4win/internal/rdp"
 
 // sendKey is one entry of the Send keys menu.
 type sendKey struct {
