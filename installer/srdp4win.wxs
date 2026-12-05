@@ -7,7 +7,7 @@
 -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="srdp4win" Language="1033" Version="$(var.Version)"
-           Manufacturer="Maurits van der Schee" UpgradeCode="37E05439-B2E3-43A3-924D-6B6C7283A26C">
+           Manufacturer="Maussoft B.V." UpgradeCode="37E05439-B2E3-43A3-924D-6B6C7283A26C">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
              Description="srdp4win $(var.Version)" Comments="Remote desktop over SSH for Windows"/>
     <Media Id="1" Cabinet="srdp4win.cab" EmbedCab="yes"/>
