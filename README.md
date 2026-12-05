@@ -5,7 +5,7 @@ connects through SSH, so a server needs nothing exposed but SSH. A remote
 desktop client for Windows, written in Go with
 [Windigo](https://github.com/rodrigocfd/windigo).
 
-![srdp4win](screenshot.png)
+![srdp4win](screenshot1.png)
 
 A connection has two addresses: the SSH host to log in to and the RDP host to
 reach from there. srdp4win logs in, opens a tunnel and shows the remote desktop
