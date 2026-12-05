@@ -20,16 +20,17 @@ func TestAppIcon(t *testing.T) {
 				opaque++
 			}
 			// The shield: without it the picture was left out by the
-			// renderer and only the blue tile remains.
+			// renderer and only the monitor remains.
 			if r, g, b := img.Pix[i-3], img.Pix[i-2], img.Pix[i-1]; g > r+40 && g > b+40 {
 				green++
 			}
 		}
 		if green == 0 {
-			t.Fatalf("%dpx: the tile is empty (no shield)", size)
+			t.Fatalf("%dpx: no shield", size)
 		}
-		// A rounded tile: most of it opaque, the corner transparent.
-		if opaque < size*size/2 || img.Pix[3] != 0 {
+		// No backdrop: the monitor covers a good part, the corner is
+		// transparent.
+		if opaque < size*size/3 || img.Pix[3] != 0 {
 			t.Fatalf("%dpx: %d opaque pixels, corner alpha %d", size, opaque, img.Pix[3])
 		}
 	}

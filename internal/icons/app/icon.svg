@@ -1,29 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <!--
     The srdp4win icon: a remote desktop (monitor) guarded by SSH (shield).
-    Kept to three bold shapes on a 16 unit grid, without shadows or detail,
-    so it stays readable at 16 px (one grid unit is one pixel there).
-    Rendered to PNG by tools/genicon.
+    Like the other 4win icons it has no backdrop and sits on a 16 unit grid,
+    so it stays readable at 16 px (one grid unit is one pixel there). The
+    shield is cut out of the monitor by a transparent gap. Rendered to PNG
+    by tools/genicon.
   -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B3D91"/>
-      <stop offset="1" stop-color="#1565C0"/>
+    <linearGradient id="frame" gradientUnits="userSpaceOnUse" x1="16" y1="32" x2="240" y2="224">
+      <stop offset="0" stop-color="#1565C0"/>
+      <stop offset="1" stop-color="#0B3D91"/>
     </linearGradient>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#FFFFFF"/>
+      <path d="M192 112 L240 128 V168 C240 200 220 222 192 234 C164 222 144 200 144 168 V128 Z"
+            fill="#000000" stroke="#000000" stroke-width="20" stroke-linejoin="round"/>
+    </mask>
   </defs>
 
-  <!-- tile -->
-  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- monitor: frame, screen, stand -->
+  <g mask="url(#gap)">
+    <rect x="112" y="184" width="32" height="40" fill="url(#frame)"/>
+    <rect x="64" y="208" width="128" height="16" rx="8" fill="url(#frame)"/>
+    <rect x="16" y="32" width="224" height="160" rx="24" fill="url(#frame)"/>
+    <rect x="32" y="48" width="192" height="128" rx="8" fill="#42A5F5"/>
+  </g>
 
-  <!-- monitor: white frame, blue screen, stand -->
-  <rect x="32" y="48" width="176" height="128" rx="18" fill="#FFFFFF"/>
-  <rect x="48" y="64" width="144" height="96" rx="6" fill="#42A5F5"/>
-  <rect x="96" y="176" width="32" height="24" fill="#FFFFFF"/>
-  <rect x="64" y="192" width="96" height="16" rx="8" fill="#FFFFFF"/>
-
-  <!-- shield, cut out of the monitor by an outline in the tile's colour -->
-  <path d="M184 112 L232 128 V168 C232 200 212 222 184 234 C156 222 136 200 136 168 V128 Z"
-        fill="#43A047" stroke="#1259B0" stroke-width="14" stroke-linejoin="round"/>
-  <path d="M162 170 L178 186 L207 154" fill="none" stroke="#FFFFFF" stroke-width="15"
+  <!-- shield with a check mark -->
+  <path d="M192 112 L240 128 V168 C240 200 220 222 192 234 C164 222 144 200 144 168 V128 Z"
+        fill="#43A047"/>
+  <path d="M170 170 L186 186 L215 154" fill="none" stroke="#FFFFFF" stroke-width="15"
         stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
