@@ -543,9 +543,9 @@ func (s *startPage) moreMenu() {
 		{id: mnuSettings, text: "&Settings...", enabled: true},
 		{id: mnuOpenLog, text: "Open &log", enabled: true},
 		{},
-		{id: mnuCheckUpdates, text: "Check for &updates", enabled: !me.checking},
+		{id: mnuCheckUpdates, text: "Check for &updates...", enabled: true},
 		{},
-		{id: mnuAbout, text: "&About ...", enabled: true},
+		{id: mnuAbout, text: "&About " + appName, enabled: true},
 	}
 	switch popupMenuAt(me.wnd.Hwnd(), items, win.POINT{X: rc.Left, Y: rc.Bottom}) {
 	case mnuSettings:

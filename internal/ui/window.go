@@ -80,8 +80,7 @@ type mainWindow struct {
 	fullEx    uintptr
 
 	keyHook   uintptr
-	menuDepth int  // open menus: the shortcuts are off
-	checking  bool // an update check runs
+	menuDepth int // open menus: the shortcuts are off
 	closing   bool
 	removing  bool // a page is being destroyed: its windows give the focus away
 }
