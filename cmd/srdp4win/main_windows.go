@@ -21,8 +21,10 @@ import (
 	"time"
 
 	"github.com/maussoft/srdp4win/internal/config"
+	"github.com/maussoft/srdp4win/internal/diag"
 	"github.com/maussoft/srdp4win/internal/logging"
 	"github.com/maussoft/srdp4win/internal/ui"
+	"github.com/maussoft/srdp4win/internal/update"
 	wui "github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
 )
@@ -53,12 +55,15 @@ func main() {
 		wui.MsgError(nil, appName, "No settings folder", err.Error())
 		os.Exit(1)
 	}
+	var logs []slog.Handler
 	logFile, closeLog, err := logging.Setup(dir)
 	if err != nil {
 		wui.MsgError(nil, appName, "Could not open the log file", err.Error())
 	} else {
 		defer closeLog()
+		logs = append(logs, slog.Default().Handler())
 	}
+	diag.Start(appName, version, update.Verify, logs...)
 	commit := ""
 	if bi, ok := debug.ReadBuildInfo(); ok {
 		for _, s := range bi.Settings {
@@ -70,7 +75,7 @@ func main() {
 	slog.Info("start", "version", version, "commit", commit, "go", runtime.Version(), "settings", dir, "log", logFile, "fake", useFake, "demo", demo)
 	defer func() {
 		if r := recover(); r != nil {
-			slog.Error("crash", "panic", fmt.Sprint(r), "stack", string(debug.Stack()))
+			diag.Crash(r, debug.Stack())
 			wui.MsgError(nil, appName, "srdp4win crashed", fmt.Sprintf("%v\n\nDetails are in %s", r, logFile))
 			os.Exit(2)
 		}
@@ -97,6 +102,5 @@ func main() {
 	}
 
 	code := ui.Run(dir, store, &prefs, version, useFake, demo)
-	slog.Info("exit", "code", code)
-	os.Exit(code)
+	diag.Exit(code)
 }

@@ -102,6 +102,10 @@ DPAPI as a whole so only the current Windows user can read them. Settings are
 in `settings.json` and the log in `srdp4win.log` next to it. The log never
 contains passwords.
 
+When you record a problem in bugs4win, srdp4win sends to it what you do and what
+it does, with pictures of its windows, until you stop the recording. What you
+type in password boxes is left out.
+
 ## Build (on Linux)
 
 ```

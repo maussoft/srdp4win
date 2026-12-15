@@ -6,6 +6,7 @@ package ui
 // the session options in the right one.
 
 import (
+	"log/slog"
 	"strconv"
 	"strings"
 
@@ -134,6 +135,7 @@ func editConnection(parent ui.Parent, title string, c config.Connection) (config
 		if text != "" { // errors start in lower case, a message does not
 			text = strings.ToUpper(text[:1]) + text[1:]
 		}
+		slog.Error("Cannot save the connection", "text", text)
 		ui.MsgError(wnd, appName, "Cannot save the connection", text)
 		if field != nil {
 			field.Focus()

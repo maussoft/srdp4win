@@ -35,6 +35,7 @@ func (me *mainWindow) showSettings() {
 	ok.On().BnClicked(func() {
 		defaults, field, text := options.read()
 		if text != "" {
+			slog.Error("Cannot save the settings", "text", text)
 			ui.MsgError(wnd, appName, "Cannot save the settings", text)
 			field.Focus()
 			return
