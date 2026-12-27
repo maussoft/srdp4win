@@ -163,6 +163,9 @@ The saved connections and settings are not read and nothing is saved, so it is
 safe to use next to a real install. Only the log is written. It can be combined
 with `--fake`.
 
+`./screenshot.sh` makes the picture in this readme, with `--demo`
+in Wine and the title bar of Windows 11 drawn around it.
+
 ## License
 
 MIT. Icons from
