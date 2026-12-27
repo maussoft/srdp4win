@@ -35,8 +35,13 @@ func open(t testing.TB) (*Tunnel, *sshtest.Server) {
 	return tun, srv
 }
 
+// connect opens a connection to the tunnel. A refusal is a reset, which makes
+// net.Dial fail when it comes before Dial is done. The tunnel needs its lock to
+// decide on a connection, so holding that makes it wait for Dial.
 func connect(t testing.TB, tun *Tunnel) net.Conn {
 	t.Helper()
+	tun.mu.Lock()
+	defer tun.mu.Unlock()
 	conn, err := net.Dial("tcp", tun.Addr())
 	if err != nil {
 		t.Fatal(err)
